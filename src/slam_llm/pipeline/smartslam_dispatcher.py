@@ -43,6 +43,7 @@ class SmartSLAMDispatcher:
             "encoder_dim",
             "encoder_projector",
             "encoder_projector_ds_rate",
+            "normalize",
         ):
             if key in self.profile:
                 config[key] = self.profile[key]
@@ -61,6 +62,8 @@ class SmartSLAMDispatcher:
             "fbank_mean",
             "fbank_std",
             "target_length",
+            "normalize",
+            "fixed_length",
         ):
             if key in self.profile:
                 config[key] = self.profile[key]

@@ -37,6 +37,8 @@ class SmartSLAMRouter:
                 "fbank_mean": -4.268,
                 "fbank_std": 4.569,
                 "target_length": 1024,
+                "normalize": True,
+                "fixed_length": True,
             },
         }
 
