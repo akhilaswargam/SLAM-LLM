@@ -76,6 +76,8 @@ class slam_model_asr(slam_model):
             **kwargs,
         )
 
+        self.dataset_config = kwargs.get("dataset_config")
+
 
     @torch.no_grad()
     def inference(
@@ -134,7 +136,7 @@ class slam_model_asr(slam_model):
                 audio_raw = whisper.pad_or_trim(audio_raw)
 
                 mel_size = getattr(
-                    self.dataset_config, "mel_size", 80
+                    getattr(self, "dataset_config", None), "mel_size", 80
                 )
 
                 audio_mel = (
